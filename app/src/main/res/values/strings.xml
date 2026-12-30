@@ -94,7 +94,9 @@
     <string name="menu_stream_updates_summary">Install updates while downloading. Disable to save update packages for export.</string>
     <string name="menu_delete_update">Delete</string>
     <string name="menu_export_update">Export update</string>
-    <string name="menu_changelog_url" translatable="false">https://raw.githubusercontent.com/Lunaris-AOSP/OTA/refs/heads/16.2/changelogs/<xliff:g id="device_name">%1$s</xliff:g>.txt</string>
+    <!-- Changelogs in the OTA repo are named <device>-YYYY-MM-DD.txt, <device>.txt, or <device>. -->
+    <string name="changelog_base_url" translatable="false">https://raw.githubusercontent.com/Michikoextv2/OTA/refs/heads/16.2/changelogs/</string>
+    <string name="changelog_index_url" translatable="false">https://api.github.com/repos/Michikoextv2/OTA/contents/changelogs?ref=16.2</string>
     <string name="menu_view_downloads">View on <xliff:g id="brand_name" example="LunarisAOSP">%1$s</xliff:g> Downloads</string>
     <string name="menu_metered_network_warning">Metered network warning</string>
     <string name="menu_metered_network_warning_summary">Warn before downloading over mobile data</string>

@@ -22,19 +22,25 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.lineageos.updater.R
 import org.lineageos.updater.deviceinfo.DeviceInfoUtils
 import org.lineageos.updater.ui.UpdaterActionSurface
+import org.lineageos.updater.util.ChangelogUtils
 
 @Composable
 fun DeviceInfoActionButtons(modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
     Row(
         modifier.fillMaxWidth().height(IntrinsicSize.Min),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -44,8 +50,12 @@ fun DeviceInfoActionButtons(modifier: Modifier = Modifier) {
             Icons.AutoMirrored.Rounded.Article,
             Modifier.weight(1f),
         ) {
-            val url = context.getString(R.string.menu_changelog_url, DeviceInfoUtils.device)
-            context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+            coroutineScope.launch {
+                val url = withContext(Dispatchers.IO) {
+                    ChangelogUtils.getChangelogUrl(context, DeviceInfoUtils.device)
+                }
+                context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+            }
         }
         InfoAction(
             stringResource(R.string.report_issues),
